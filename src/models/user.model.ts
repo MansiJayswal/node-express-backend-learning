@@ -1,0 +1,53 @@
+import db  from "@/config/connectDb"
+import { User } from "@/types/user.types";
+
+export const getUsers =async () => {
+    try {
+        const  [rows] = await db.query('SELECT * FROM users');
+        return rows;
+    } catch (error) {
+        console.error('Error in getUsers:', error);
+        throw error;
+    }
+}
+
+export const getUserById = async (id: number)=> {
+    try {
+        console.log('Getting user by id:', id);
+        const [rows]=  await db.query("SELECT * from users where id = ?",[id]);
+        return rows;
+    } catch (error) {
+        console.error('Error in getUserById:', error);
+        throw error;
+    }
+}
+
+export const createUser = async (user: User)=> {
+    try {
+        const [result]= await db.query("INSERT INTO users (name, email) VALUES (?, ?)",[user.name, user.email]);
+        return result;
+    } catch (error) {
+        console.error('Error in createUser:', error);
+        throw error;
+    }
+}
+
+export const updateUser = async (id: number, user: User)=> {
+    try {
+        const [result]= await db.query("UPDATE users SET name = ?, email = ? WHERE id = ?",[user.name, user.email, id]);
+        return result;
+    } catch (error) {
+        console.error('Error in updateUser:', error);
+        throw error;
+    }
+}
+
+export const deleteUser = async (id: number)=> {
+    try {
+        const [result]= await db.query("DELETE FROM users WHERE id = ?",[id]);
+        return result;
+    } catch (error) {
+        console.error('Error in deleteUser:', error);
+        throw error;
+    }
+}
