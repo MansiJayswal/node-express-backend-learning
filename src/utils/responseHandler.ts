@@ -1,7 +1,7 @@
-import { APIResponse, ResponseType } from "@/types/response.js";
-import { Response } from "express";
+import { APIResponse, ResponseType } from '@/types/response.js';
+import { Response } from 'express';
 
-const successTypes = new Set<keyof typeof ResponseType>(["SUCCESS"]);
+const successTypes = new Set<keyof typeof ResponseType>(['SUCCESS']);
 
 /** * Sends a standardized API response.
  * @param res - The Express response object.
@@ -12,7 +12,7 @@ const successTypes = new Set<keyof typeof ResponseType>(["SUCCESS"]);
 const sendResponse = <T>(
   res: Response<APIResponse<T>>,
   type: keyof typeof ResponseType,
-  { message, data, errors, metadata }: Omit<APIResponse<T>, "success">
+  { message, data, errors, metadata }: Omit<APIResponse<T>, 'success'>
 ) => {
   const statusCode = ResponseType[type] || ResponseType.INTERNAL_SERVER_ERROR;
 

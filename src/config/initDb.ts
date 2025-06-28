@@ -1,4 +1,4 @@
-import db from "./connectDb";
+import db from './connectDb';
 
 export const createUsersTable = async () => {
   const sql = `
@@ -11,9 +11,9 @@ export const createUsersTable = async () => {
 
   try {
     await db.query(sql);
-    console.log("Users table checked/created.");
+    console.log('Users table checked/created.');
   } catch (err) {
-    console.error("Failed to create users table:", err);
+    console.error('Failed to create users table:', err);
     throw err;
   }
 };

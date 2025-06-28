@@ -1,7 +1,7 @@
-  {
-    "verbose": true,
-    "watch": ["src"],
-    "ext": "ts,json",
-    "ignore": ["tests", "docs", "scripts", "node_modules"],
-    "exec": "tsx watch ./src/index.ts"
-  }
+{
+  "verbose": true,
+  "watch": ["src"],
+  "ext": "ts,json",
+  "ignore": ["tests", "docs", "scripts", "node_modules"],
+  "exec": "tsx watch ./src/index.ts"
+}
