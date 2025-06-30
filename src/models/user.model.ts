@@ -11,6 +11,16 @@ export const getUsers = async () => {
   }
 };
 
+export const getUserByEmail = async (email: string) => {
+  try {
+    const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+    return (rows as User[])[0];
+  } catch (error) {
+    console.error('Error in getUserByEmail:', error);
+    throw error;
+  }
+};
+
 export const getUserById = async (id: number) => {
   try {
     console.log('Getting user by id:', id);
@@ -22,12 +32,12 @@ export const getUserById = async (id: number) => {
   }
 };
 
-export const createUser = async (user: User) => {
+export const createUser = async (user: Omit<User, 'id'>) => {
   try {
-    const [result] = await db.query('INSERT INTO users (name, email) VALUES (?, ?)', [
-      user.name,
-      user.email,
-    ]);
+    const [result] = await db.query(
+      'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
+      [user.name, user.email, user.password]
+    );
     return result;
   } catch (error) {
     console.error('Error in createUser:', error);

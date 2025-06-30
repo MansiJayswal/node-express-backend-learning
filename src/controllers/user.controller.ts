@@ -29,13 +29,16 @@ const getById = async (req: Request, res: Response) => {
 };
 
 const createOne = async (req: Request, res: Response) => {
-  const { name, email } = req.body;
+  const { name, email, password } = req.body;
 
-  if (!name || !email) {
-    throw new AppError('BAD_REQUEST', 'Missing required fields: name and email');
+  if (!name || !email || !password) {
+    throw new AppError(
+      'BAD_REQUEST',
+      'Missing required fields: name , email and password'
+    );
   }
 
-  const createdUser = await createUser({ name, email });
+  const createdUser = await createUser({ name, email, password });
   sendResponse(res, 'CREATED', {
     message: 'User created successfully',
     data: createdUser,
@@ -44,13 +47,16 @@ const createOne = async (req: Request, res: Response) => {
 
 const updateOne = async (req: Request, res: Response) => {
   const { id } = req.params;
-  const { name, email } = req.body;
+  const { name, email, password } = req.body;
 
-  if (!name || !email) {
-    throw new AppError('BAD_REQUEST', 'Missing required fields: name and email');
+  if (!name || !email || !password) {
+    throw new AppError(
+      'BAD_REQUEST',
+      'Missing required fields: name , email or password'
+    );
   }
 
-  const updatedUser = await updateUser(Number(id), { name, email });
+  const updatedUser = await updateUser(Number(id), { name, email, password });
   sendResponse(res, 'SUCCESS', {
     message: 'User updated successfully',
     data: updatedUser,

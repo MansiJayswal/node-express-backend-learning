@@ -15,6 +15,7 @@ const envSchema = z.object({
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
+  JWT_SECRET: z.string().min(8, 'JWT_SECRET must be at least 8 characters long'),
 });
 
 export const envConfig = envSchema.parse(process.env);
