@@ -8,6 +8,9 @@ import {
 } from '@/models/user.model';
 import sendResponse from '@/utils/responseHandler';
 import { AppError } from '@/types/error';
+import path from 'path';
+import { deleteLocalFile } from '@/utils/deleteLocalFile';
+import cloudinary from '@/config/cloudinary';
 
 const getAll = async (req: Request, res: Response) => {
   const users = await getUsers();
@@ -67,4 +70,44 @@ const deleteOne = async (req: Request, res: Response) => {
   sendResponse(res, 'NO_CONTENT', { message: 'User deleted successfully' });
 };
 
-export const userController = { getAll, getById, createOne, updateOne, deleteOne };
+const uploadAndCloudinary = async (req: Request, res: Response) => {
+  try {
+    if (!req.file) {
+      return sendResponse(res, 'BAD_REQUEST', { message: 'No file uploaded.' });
+    }
+
+    const localFilePath = path.join(
+      import.meta.dirname,
+      '../../uploads',
+      req.file.filename
+    );
+
+    // Upload to Cloudinary
+    const result = await cloudinary.uploader.upload(localFilePath, {
+      folder: 'uploads', // folder name in cloudinary
+      resource_type: 'auto', // handles images, videos, etc.
+    });
+
+    // Delete local file
+    deleteLocalFile(localFilePath);
+
+    return sendResponse(res, 'SUCCESS', {
+      message: 'File uploaded successfully',
+      data: result.secure_url,
+    });
+  } catch (error) {
+    return sendResponse(res, 'INTERNAL_SERVER_ERROR', {
+      message: 'Upload failed',
+      errors: { error },
+    });
+  }
+};
+
+export const userController = {
+  getAll,
+  getById,
+  createOne,
+  updateOne,
+  deleteOne,
+  uploadAndCloudinary,
+};
