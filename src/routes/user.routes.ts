@@ -4,6 +4,8 @@ import { userController } from '@/controllers/user.controller';
 import requestHandler from '@/utils/requestHandler';
 import upload from '@/utils/fileUpload';
 import { authMiddleware } from '@/middlewares/authMiddleware';
+import { validate } from '@/middlewares/validate';
+import { userSchema } from '@/schemas/userSchema';
 
 createUsersTable();
 
@@ -11,9 +13,11 @@ const userRouter = Router();
 
 userRouter.get('/', requestHandler(userController.getAll));
 
+userRouter.get('/search', requestHandler(userController.searchUsers));
+
 userRouter.get('/:id', requestHandler(userController.getById));
 
-userRouter.post('/', requestHandler(userController.createOne));
+userRouter.post('/', validate(userSchema), requestHandler(userController.createOne));
 
 userRouter.put('/:id', authMiddleware, requestHandler(userController.updateOne));
 

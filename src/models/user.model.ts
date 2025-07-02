@@ -1,5 +1,7 @@
 import db from '@/config/connectDb';
 import { User } from '@/types/user.types';
+import { QueryOptions } from '@/utils/queryParser';
+import { buildUserQuery } from '@/utils/sqlBuilder';
 
 export const getUsers = async () => {
   try {
@@ -67,4 +69,12 @@ export const deleteUser = async (id: number) => {
     console.error('Error in deleteUser:', error);
     throw error;
   }
+};
+
+export const getSearchUsers = async (options: QueryOptions) => {
+  const { sql, params } = buildUserQuery(options);
+  console.log('sql', sql);
+  console.log('params', params);
+  const [rows] = await db.query(sql, params);
+  return rows;
 };

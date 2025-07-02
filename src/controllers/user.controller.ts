@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import {
   createUser,
   deleteUser,
+  getSearchUsers,
   getUserById,
   getUsers,
   updateUser,
@@ -11,6 +12,8 @@ import { AppError } from '@/types/error';
 import path from 'path';
 import { deleteLocalFile } from '@/utils/deleteLocalFile';
 import cloudinary from '@/config/cloudinary';
+import { parseQueryParams } from '@/utils/queryParser';
+import { hashPassword } from '@/utils/auth';
 
 const getAll = async (req: Request, res: Response) => {
   const users = await getUsers();
@@ -31,15 +34,9 @@ const getById = async (req: Request, res: Response) => {
 const createOne = async (req: Request, res: Response) => {
   const { name, email, password } = req.body;
 
-  if (!name || !email || !password) {
-    throw new AppError(
-      'BAD_REQUEST',
-      'Missing required fields: name , email and password'
-    );
-  }
-
-  const createdUser = await createUser({ name, email, password });
-  sendResponse(res, 'CREATED', {
+  const hashedPassword = await hashPassword(password);
+  const createdUser = await createUser({ name, email, password: hashedPassword });
+  sendResponse(res, 'SUCCESS', {
     message: 'User created successfully',
     data: createdUser,
   });
@@ -109,6 +106,13 @@ const uploadAndCloudinary = async (req: Request, res: Response) => {
   }
 };
 
+const searchUsers = async (req: Request, res: Response) => {
+  const options = parseQueryParams(req.query);
+  console.log('options', options);
+  const users = await getSearchUsers(options);
+  sendResponse(res, 'SUCCESS', { message: 'Users retrieved successfully', data: users });
+};
+
 export const userController = {
   getAll,
   getById,
@@ -116,4 +120,5 @@ export const userController = {
   updateOne,
   deleteOne,
   uploadAndCloudinary,
+  searchUsers,
 };
