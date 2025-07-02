@@ -1,5 +1,6 @@
 import db from '@/config/connectDb';
-import { User } from '@/types/user.types';
+import { Post, User } from '@/types/user.types';
+import { axiosInstance } from '@/utils/axiosInstance';
 import { QueryOptions } from '@/utils/queryParser';
 import { buildUserQuery } from '@/utils/sqlBuilder';
 
@@ -77,4 +78,9 @@ export const getSearchUsers = async (options: QueryOptions) => {
   console.log('params', params);
   const [rows] = await db.query(sql, params);
   return rows;
+};
+
+export const getRandomPosts = async () => {
+  const response = await axiosInstance.get('/posts');
+  return response.data as Post[];
 };

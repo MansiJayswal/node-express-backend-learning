@@ -15,6 +15,8 @@ userRouter.get('/', requestHandler(userController.getAll));
 
 userRouter.get('/search', requestHandler(userController.searchUsers));
 
+userRouter.get('/random-posts', requestHandler(userController.getPosts));
+
 userRouter.get('/:id', requestHandler(userController.getById));
 
 userRouter.post('/', validate(userSchema), requestHandler(userController.createOne));

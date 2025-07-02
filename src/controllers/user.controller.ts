@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import {
   createUser,
   deleteUser,
+  getRandomPosts,
   getSearchUsers,
   getUserById,
   getUsers,
@@ -14,6 +15,7 @@ import { deleteLocalFile } from '@/utils/deleteLocalFile';
 import cloudinary from '@/config/cloudinary';
 import { parseQueryParams } from '@/utils/queryParser';
 import { hashPassword } from '@/utils/auth';
+import { Post } from '@/types/user.types';
 
 const getAll = async (req: Request, res: Response) => {
   const users = await getUsers();
@@ -113,6 +115,14 @@ const searchUsers = async (req: Request, res: Response) => {
   sendResponse(res, 'SUCCESS', { message: 'Users retrieved successfully', data: users });
 };
 
+const getPosts = async (req: Request, res: Response) => {
+  const posts = await getRandomPosts();
+  if (!posts || posts.length === 0) {
+    throw new AppError('NOT_FOUND', 'No posts found');
+  }
+  sendResponse(res, 'SUCCESS', { message: 'Posts retrieved successfully', data: posts });
+};
+
 export const userController = {
   getAll,
   getById,
@@ -121,4 +131,5 @@ export const userController = {
   deleteOne,
   uploadAndCloudinary,
   searchUsers,
+  getPosts,
 };
