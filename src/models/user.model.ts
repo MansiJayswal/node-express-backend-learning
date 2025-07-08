@@ -1,4 +1,5 @@
 import db from '@/config/connectDb';
+import prisma from '@/config/prismaClient';
 import { Post, User } from '@/types/user.types';
 import { axiosInstance } from '@/utils/axiosInstance';
 import { QueryOptions } from '@/utils/queryParser';
@@ -6,8 +7,8 @@ import { buildUserQuery } from '@/utils/sqlBuilder';
 
 export const getUsers = async () => {
   try {
-    const [rows] = await db.query('SELECT * FROM users');
-    return rows;
+    const users = await prisma.user.findMany();
+    return users;
   } catch (error) {
     console.error('Error in getUsers:', error);
     throw error;
@@ -26,9 +27,8 @@ export const getUserByEmail = async (email: string) => {
 
 export const getUserById = async (id: number) => {
   try {
-    console.log('Getting user by id:', id);
-    const [rows] = await db.query('SELECT * from users where id = ?', [id]);
-    return rows;
+    const user = await prisma.user.findUnique({ where: { id: id } });
+    return user;
   } catch (error) {
     console.error('Error in getUserById:', error);
     throw error;
@@ -37,11 +37,10 @@ export const getUserById = async (id: number) => {
 
 export const createUser = async (user: Omit<User, 'id'>) => {
   try {
-    const [result] = await db.query(
-      'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
-      [user.name, user.email, user.password]
-    );
-    return result;
+    const createdUser = await prisma.user.create({
+      data: { email: user.email, password: user.password, name: user.name },
+    });
+    return createdUser;
   } catch (error) {
     console.error('Error in createUser:', error);
     throw error;
@@ -50,11 +49,10 @@ export const createUser = async (user: Omit<User, 'id'>) => {
 
 export const updateUser = async (id: number, user: User) => {
   try {
-    const [result] = await db.query('UPDATE users SET name = ?, email = ? WHERE id = ?', [
-      user.name,
-      user.email,
-      id,
-    ]);
+    const result = await prisma.user.update({
+      where: { id: id },
+      data: { email: user.email, password: user.password, name: user.name },
+    });
     return result;
   } catch (error) {
     console.error('Error in updateUser:', error);
@@ -64,7 +62,7 @@ export const updateUser = async (id: number, user: User) => {
 
 export const deleteUser = async (id: number) => {
   try {
-    const [result] = await db.query('DELETE FROM users WHERE id = ?', [id]);
+    const result = await prisma.user.delete({ where: { id: id } });
     return result;
   } catch (error) {
     console.error('Error in deleteUser:', error);
