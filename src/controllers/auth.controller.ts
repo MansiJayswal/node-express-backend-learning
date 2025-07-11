@@ -1,4 +1,4 @@
-import { createUser, getUserByEmail } from '@/models/user.model';
+import { createUser, getUserByEmail } from '@/repositories/mongoUser.repository';
 import { AppError } from '@/types/error';
 import { comparePassword, generateToken, hashPassword } from '@/utils/auth';
 import sendResponse from '@/utils/responseHandler';

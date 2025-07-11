@@ -7,7 +7,7 @@ import { authMiddleware } from '@/middlewares/authMiddleware';
 import { validate } from '@/middlewares/validate';
 import { userSchema } from '@/schemas/userSchema';
 
-createUsersTable();
+// createUsersTable();
 
 const userRouter = Router();
 

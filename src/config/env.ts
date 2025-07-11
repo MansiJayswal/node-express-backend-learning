@@ -19,6 +19,7 @@ const envSchema = z.object({
   LOG_LEVEL: z
     .enum(['error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly'])
     .default('http'),
+  MONGO_URI: z.string().url().optional(),
 });
 
 export const envConfig = envSchema.parse(process.env);

@@ -3,11 +3,10 @@ import {
   createUser,
   deleteUser,
   getRandomPosts,
-  getSearchUsers,
   getUserById,
   getUsers,
   updateUser,
-} from '@/models/user.model';
+} from '@/repositories/mongoUser.repository';
 import sendResponse from '@/utils/responseHandler';
 import { AppError } from '@/types/error';
 import path from 'path';
@@ -15,7 +14,7 @@ import { deleteLocalFile } from '@/utils/deleteLocalFile';
 import cloudinary from '@/config/cloudinary';
 import { parseQueryParams } from '@/utils/queryParser';
 import { hashPassword } from '@/utils/auth';
-import { Post } from '@/types/user.types';
+import { getSearchUsers } from '@/models/user.model';
 
 const getAll = async (req: Request, res: Response) => {
   const users = await getUsers();
@@ -24,7 +23,7 @@ const getAll = async (req: Request, res: Response) => {
 
 const getById = async (req: Request, res: Response) => {
   const { id } = req.params;
-  const user = await getUserById(Number(id));
+  const user = await getUserById(String(id));
 
   if (!user || (Array.isArray(user) && user.length === 0)) {
     throw new AppError('NOT_FOUND', `User with id ${id} does not exist`);
@@ -55,7 +54,7 @@ const updateOne = async (req: Request, res: Response) => {
     );
   }
 
-  const updatedUser = await updateUser(Number(id), { name, email, password });
+  const updatedUser = await updateUser(String(id), { name, email, password });
   sendResponse(res, 'SUCCESS', {
     message: 'User updated successfully',
     data: updatedUser,
@@ -65,13 +64,13 @@ const updateOne = async (req: Request, res: Response) => {
 const deleteOne = async (req: Request, res: Response) => {
   const { id } = req.params;
 
-  const existingUser = await getUserById(Number(id));
+  const existingUser = await getUserById(String(id));
 
   if (!existingUser || (Array.isArray(existingUser) && existingUser.length === 0)) {
     throw new AppError('NOT_FOUND', `User with id ${id} does not exist`);
   }
 
-  await deleteUser(Number(id));
+  await deleteUser(String(id));
   sendResponse(res, 'NO_CONTENT', { message: 'User deleted successfully' });
 };
 
