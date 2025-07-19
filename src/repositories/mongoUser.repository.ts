@@ -42,7 +42,7 @@ export const createUser = async (user: IUser) => {
   }
 };
 
-export const updateUser = async (id: string, user: IUser) => {
+export const updateUser = async (id: string, user: Partial<IUser>) => {
   try {
     const updatedUser = await User.findByIdAndUpdate(id, user, { new: true });
     return updatedUser;

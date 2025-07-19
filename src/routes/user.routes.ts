@@ -21,7 +21,7 @@ userRouter.get('/:id', requestHandler(userController.getById));
 
 userRouter.post('/', validate(userSchema), requestHandler(userController.createOne));
 
-userRouter.put('/:id', authMiddleware, requestHandler(userController.updateOne));
+userRouter.patch('/:id', authMiddleware, requestHandler(userController.updateOne));
 
 userRouter.delete('/:id', authMiddleware, requestHandler(userController.deleteOne));
 

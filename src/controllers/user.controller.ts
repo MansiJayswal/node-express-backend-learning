@@ -47,12 +47,12 @@ const updateOne = async (req: Request, res: Response) => {
   const { id } = req.params;
   const { name, email, password } = req.body;
 
-  if (!name || !email || !password) {
-    throw new AppError(
-      'BAD_REQUEST',
-      'Missing required fields: name , email or password'
-    );
-  }
+  // if (!name || !email || !password) {
+  //   throw new AppError(
+  //     'BAD_REQUEST',
+  //     'Missing required fields: name , email or password'
+  //   );
+  // }
 
   const updatedUser = await updateUser(String(id), { name, email, password });
   sendResponse(res, 'SUCCESS', {

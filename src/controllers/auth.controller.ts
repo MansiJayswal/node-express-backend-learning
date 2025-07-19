@@ -12,6 +12,10 @@ const register = async (req: Request, res: Response) => {
       'Missing required fields: name , email or password'
     );
   }
+  const isUserExists = await getUserByEmail(email);
+  if (isUserExists) {
+    throw new AppError('BAD_REQUEST', 'User already exists');
+  }
   const hashedPassword = await hashPassword(password);
   const user = await createUser({ name, email, password: hashedPassword });
 
