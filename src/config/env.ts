@@ -20,6 +20,10 @@ const envSchema = z.object({
     .enum(['error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly'])
     .default('http'),
   MONGO_URI: z.string().url().optional(),
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
+  GOOGLE_REDIRECT_URI: z.string().optional(),
+  SESSION_SECRET: z.string().optional(),
 });
 
 export const envConfig = envSchema.parse(process.env);
