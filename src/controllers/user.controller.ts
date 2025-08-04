@@ -122,6 +122,13 @@ const getPosts = async (req: Request, res: Response) => {
   sendResponse(res, 'SUCCESS', { message: 'Posts retrieved successfully', data: posts });
 };
 
+const greet = async (req: Request, res: Response) => {
+  const name2 = req.query.name || 'Guest';
+  const name = name2.toString();
+  const t = req.t; // injected by i18next middleware
+  sendResponse(res, 'SUCCESS', { message: t('users:labels.greeting', { name }) });
+};
+
 export const userController = {
   getAll,
   getById,
@@ -131,4 +138,5 @@ export const userController = {
   uploadAndCloudinary,
   searchUsers,
   getPosts,
+  greet,
 };

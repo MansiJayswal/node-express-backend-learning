@@ -8,6 +8,7 @@ import session from 'express-session';
 import passport from 'passport';
 import { envConfig } from './config/env';
 import './utils/googleStrategy';
+import i18n from './middlewares/i18n';
 
 const app = express();
 
@@ -43,6 +44,7 @@ const morganMiddleware = morgan(
 );
 
 app.use(morganMiddleware);
+app.use(i18n);
 
 app.use('/api/v1', router);
 

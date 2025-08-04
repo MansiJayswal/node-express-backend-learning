@@ -11,6 +11,8 @@ import { userSchema } from '@/schemas/userSchema';
 
 const userRouter = Router();
 
+userRouter.get('/greet', requestHandler(userController.greet));
+
 userRouter.get('/', requestHandler(userController.getAll));
 
 userRouter.get('/search', requestHandler(userController.searchUsers));
