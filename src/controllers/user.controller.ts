@@ -126,7 +126,7 @@ const greet = async (req: Request, res: Response) => {
   const name2 = req.query.name || 'Guest';
   const name = name2.toString();
   const t = req.t; // injected by i18next middleware
-  sendResponse(res, 'SUCCESS', { message: t('users:labels.greeting', { name }) });
+  sendResponse(res, 'SUCCESS', { message: t('labels.greeting', { name, ns: 'users' }) });
 };
 
 export const userController = {
